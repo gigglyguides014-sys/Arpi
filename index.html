@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#ffe8f1" />
+<title>A little surprise for Aaru ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap');
+:root{--pink:#ff8fbd;--hot:#ed5b9d;--ink:#594253}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Nunito,system-ui,sans-serif;background:linear-gradient(145deg,#ffe5ef,#fff4e9 48%,#eee6ff);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px)}
+body:before{width:260px;height:260px;background:#ffc6df88;top:-90px;right:-90px}
+body:after{width:220px;height:220px;background:#d8c6ff77;bottom:-90px;left:-80px}
+.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.floaties span{position:absolute;opacity:.65;animation:float 8s ease-in-out infinite;font-size:clamp(17px,4vw,26px)}
+.floaties span:nth-child(1){top:8%;left:8%}.floaties span:nth-child(2){top:22%;right:7%;animation-delay:1s}.floaties span:nth-child(3){top:62%;left:4%;animation-delay:2s}.floaties span:nth-child(4){bottom:10%;right:9%;animation-delay:3s}.floaties span:nth-child(5){top:48%;right:3%;animation-delay:4s}.floaties span:nth-child(6){bottom:24%;left:12%;animation-delay:2.5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(9deg)}}
+.wrap{position:relative;z-index:1;width:min(100% - 28px,480px);margin:auto;padding:34px 0 42px}
+.top-note{text-align:center;font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#d879a2;margin:4px 0 16px}
+h1{font-size:clamp(28px,8vw,40px);line-height:1.16;text-align:center;margin:0 auto 10px;max-width:430px;font-weight:900;letter-spacing:-1.2px}
+h1 .script{font-family:Pacifico,cursive;color:var(--hot);font-weight:400}
+.subtitle{text-align:center;font-size:14px;line-height:1.6;color:#96788c;margin:0 auto 18px;max-width:340px}
+.mascot-zone{height:144px;display:flex;justify-content:center;align-items:center;margin:0 auto 12px;position:relative}
+.mascot{width:104px;height:104px;border-radius:42% 58% 49% 51%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#ffd9e9);border:4px solid white;box-shadow:0 8px 0 #f7bdd6,0 16px 28px #d68eae44;position:relative;animation:bob 2.8s ease-in-out infinite}
+.mascot-face{font-size:56px;filter:drop-shadow(0 3px 2px #d58aa766)}
+.mascot-photo{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.cover{width:58px;height:58px;flex:0 0 58px;border-radius:12px;overflow:hidden;display:grid;place-items:center;font-size:25px;background:linear-gradient(145deg,#ffe0ed,#e9ddff)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.choice-buttons{display:flex;gap:12px;margin-top:20px}
+.choice-buttons button{flex:1;border:0;border-radius:16px;padding:14px 12px;color:white;font:900 15px Nunito,sans-serif;cursor:pointer;box-shadow:0 5px 0 #d95a91}
+.yes-btn{background:linear-gradient(100deg,#ff8fbd,#ec6aa7)}
+.no-btn{background:linear-gradient(100deg,#bda5f5,#987be2);box-shadow:0 5px 0 #8067c0!important}
+.friend-photo{width:min(100%,300px);aspect-ratio:1/1;object-fit:cover;border-radius:28px;border:5px solid white;box-shadow:0 12px 28px #c88cae44;margin:14px auto;display:block}
+.no-screen h2{font-size:clamp(25px,7vw,34px);line-height:1.2;margin:0 0 12px}
+.no-screen .back{font-size:14px;padding:13px 24px}
+.mascot:after{content:"♡";position:absolute;right:-15px;top:-13px;color:#ed6ca8;font-size:30px;transform:rotate(14deg)}
+.mascot .spark{position:absolute;font-size:22px;animation:twinkle 1.5s infinite}
+.mascot .s1{left:-22px;top:7px}.mascot .s2{right:-26px;bottom:2px;animation-delay:.5s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(18deg)}}
+.player-card{background:#ffffffdf;border:2px solid #fff;border-radius:28px;padding:20px 16px 18px;box-shadow:0 16px 45px #c88cae35,inset 0 0 0 1px #ffd9e9;backdrop-filter:blur(12px)}
+.card-heading{text-align:center;font-size:17px;font-weight:900;margin:0 0 4px}
+.card-hint{text-align:center;color:#a4879a;font-size:12px;margin:0 0 15px}
+.song-slider{display:flex;gap:11px;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 2px 13px;scrollbar-width:thin;scrollbar-color:#f2a9c9 #fff0f6}
+.song-slider::-webkit-scrollbar{height:5px}.song-slider::-webkit-scrollbar-thumb{background:#f2a9c9;border-radius:8px}
+.song{flex:0 0 76%;max-width:260px;scroll-snap-align:center;border:1.5px solid #f4d9e7;border-radius:19px;padding:12px;background:#fffafd;text-align:left;color:var(--ink);cursor:pointer;transition:.2s;min-height:105px}
+.song.selected{border-color:#f17caf;background:#fff0f6;box-shadow:0 0 0 3px #ffcae0aa}
+.song-top{display:flex;align-items:center;gap:10px}
+.cover{width:48px;height:48px;flex:0 0 48px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:linear-gradient(145deg,#ffe0ed,#e9ddff)}
+.song:nth-child(2) .cover{background:linear-gradient(145deg,#ffedcf,#ffd9e8)}.song:nth-child(3) .cover{background:linear-gradient(145deg,#dff5f0,#e7e0ff)}
+.song-meta{min-width:0;flex:1}.song-title{display:block;font-size:13px;font-weight:900;line-height:1.25}.song-artist{display:block;font-size:11px;color:#a18498;margin-top:4px}
+.pick{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11px;color:#c17c9e;font-weight:800}
+.dot{width:19px;height:19px;border-radius:50%;border:2px solid #e9b7ce;display:grid;place-items:center}.song.selected .dot{border-color:var(--hot)}.song.selected .dot:after{content:"";width:9px;height:9px;background:var(--hot);border-radius:50%}
+.play-selected{width:100%;border:0;border-radius:16px;padding:14px 16px;margin-top:6px;background:linear-gradient(100deg,#ff8fbd,#ec6aa7);color:white;font:900 15px Nunito,sans-serif;box-shadow:0 6px 0 #d95a91;cursor:pointer}
+.play-selected:active{transform:translateY(3px);box-shadow:0 3px 0 #d95a91}
+.status{text-align:center;font-size:12px;color:#a17f94;min-height:18px;margin:12px 0 4px}
+.now-playing{text-align:center;font-size:11px;color:#bd7a9b;min-height:17px}
+.choose{text-align:center;color:#d65c98;font-weight:900;font-size:14px;margin:18px 0 13px}
+.start{width:100%;border:0;border-radius:18px;padding:15px 12px;background:linear-gradient(110deg,#bda5f5,#f08dbb);color:white;font:900 16px Nunito,sans-serif;box-shadow:0 6px 0 #b68bc6;cursor:pointer;transition:.2s}
+.start:disabled{filter:grayscale(.3);opacity:.42;cursor:not-allowed;box-shadow:0 4px 0 #b68bc6}
+.start:not(:disabled){animation:glow 1.7s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 6px 0 #b68bc6,0 0 0 8px #f4c4df55}}
+.instructions{text-align:center;color:#9b8094;font-size:12px;line-height:1.6;margin:14px auto 0;max-width:310px}
+.footer{text-align:center;color:#c28ba8;font-size:11px;margin-top:22px}
+.next-screen{display:none;text-align:center;background:#ffffffdf;border:2px solid white;border-radius:28px;padding:32px 20px;box-shadow:0 16px 45px #c88cae35}
+.next-screen.show{display:block;animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.next-screen .big{font-size:68px;margin-bottom:12px}.next-screen h2{font-size:29px;line-height:1.2;margin:0 0 10px}.next-screen p{font-size:14px;line-height:1.6;color:#96788c}
+.back{margin-top:12px;border:1px solid #f0bdd5;background:#fff5fa;color:#c95c91;border-radius:14px;padding:11px 18px;font:800 13px Nunito;cursor:pointer}
+@media(min-width:600px){.wrap{padding-top:48px}.player-card{padding:24px}.song{flex-basis:72%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="floaties" aria-hidden="true"><span>♡</span><span>✦</span><span>୨୧</span><span>♡</span><span>✧</span><span>꒰ა</span></div>
+<audio id="audioPlayer" preload="none"></audio>
+<main class="wrap">
+<section id="mainScreen">
+<p class="top-note">a tiny little moment for you ୨୧</p>
+<h1>Wait a minute babe…<br><span class="script">turn on the music first</span> 🎀</h1>
+<p class="subtitle">Before we begin, choose the song that feels like you today. ♡</p>
+<div class="mascot-zone"><div class="mascot" aria-label="Cute pookie mascot"><span class="spark s1">✦</span><img class="mascot-photo" src="images/main-photo.jpg" alt="Your photo"><span class="spark s2">💗</span></div></div>
+<section class="player-card" aria-label="Cute music player">
+<h2 class="card-heading">♡ Pookie's little music box ♡</h2>
+<p class="card-hint">swipe to choose your song, pretty girl</p>
+<div class="song-slider" id="songs">
+<button class="song" data-song="0" type="button" aria-pressed="false"><span class="song-top"><span class="cover"><img src="images/song1-cover.jpg" alt="Music cover"></span><span class="song-meta"><span class="song-title">Rakh Lo Tum Chhupa Kar</span><span class="song-artist">Arpit Bala</span></span></span><span class="pick"><span>tap to select</span><span class="dot"></span></span></button>
+<button class="song" data-song="1" type="button" aria-pressed="false"><span class="song-top"><span class="cover"><img src="images/song2-cover.jpg" alt="Music cover"></span><span class="song-meta"><span class="song-title">Jeene Laga Hoon</span><span class="song-artist">Atif Aslam, Shreya Ghoshal</span></span></span><span class="pick"><span>tap to select</span><span class="dot"></span></span></button>
+<button class="song" data-song="2" type="button" aria-pressed="false"><span class="song-top"><span class="cover"><img src="images/song3-cover.jpg" alt="Music cover"></span><span class="song-meta"><span class="song-title">Attention</span><span class="song-artist">Charlie Puth</span></span></span><span class="pick"><span>tap to select</span><span class="dot"></span></span></button>
+</div>
+<button class="play-selected" id="playBtn" type="button">▶ Play selected</button>
+<p class="status" id="status" aria-live="polite">Choose a song to wake up the music box ✨</p>
+<p class="now-playing" id="nowPlaying"></p>
+<p class="choose">Choose a song to continue 💗</p>
+<button class="start" id="startBtn" type="button" disabled>Let's start, you beautiful day ✨</button>
+<p class="instructions">Pick your favourite song, press play, then let the music play. The other songs will follow automatically. 🎧</p>
+</section>
+<p class="footer">made with a little extra love ♡</p>
+</section>
+<section class="next-screen" id="nextScreen">
+<div class="big">🎀</div>
+<h2>Are you ready for surprise, pookie?</h2>
+<img class="friend-photo" src="images/friend-pookie.jpg" alt="Your friend in pookie style">
+<p>A little surprise made just for you. ♡</p>
+<div class="choice-buttons">
+<button class="yes-btn" id="yesBtn" type="button">Yes 💗</button>
+<button class="no-btn" id="noBtn" type="button">No 🙈</button>
+</div>
+<button class="back" id="backBtn" type="button">← Back to the music</button>
+</section>
+<section class="next-screen no-screen" id="noScreen">
+<div class="big">😤</div>
+<h2>You have no option...<br>go back and click YES! 🎀</h2>
+<img class="friend-photo" src="images/friend-angry.jpg" alt="Your friend's angry pookie-style photo">
+<button class="back" id="goBackBtn" type="button">↩ Go back</button>
+</section>
+</main>
+<script>
+/*
+  ADD YOUR AUDIO FILES to the /audio folder, then keep these paths:
+  audio/song1.mp3, audio/song2.mp3, audio/song3.mp3
+  Or replace each src with a direct public MP3/M4A URL.
+*/
+const SONGS = [
+ {title:"Rakh Lo Tum Chhupa Kar",artist:"Arpit Bala",src:"audio/song1.mp3"},
+ {title:"Jeene Laga Hoon",artist:"Atif Aslam, Shreya Ghoshal",src:"audio/song2.mp3"},
+ {title:"Attention",artist:"Charlie Puth",src:"audio/song3.mp3"}
+];
+const audio=document.getElementById("audioPlayer");
+const statusEl=document.getElementById("status");
+const nowPlaying=document.getElementById("nowPlaying");
+const startBtn=document.getElementById("startBtn");
+let selected=null, queue=[], queuePosition=0, hasStarted=false, currentSong=null;
+
+document.querySelectorAll(".song").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  selected=Number(btn.dataset.song);
+  document.querySelectorAll(".song").forEach(b=>{
+   const active=b===btn;b.classList.toggle("selected",active);b.setAttribute("aria-pressed",String(active));
+  });
+  statusEl.textContent="Lovely choice! Press play when you're ready ♡";
+  nowPlaying.textContent="";
+ });
+});
+
+function buildQueue(firstIndex){return [firstIndex,...SONGS.map((_,i)=>i).filter(i=>i!==firstIndex)];}
+async function playQueueItem(){
+ if(queuePosition>=queue.length){
+  nowPlaying.textContent="♡ Your little playlist has finished ♡";
+  statusEl.textContent="All three songs played. You can start your day now! ✨";
+  startBtn.disabled=false;
+  return;
+ }
+ currentSong=queue[queuePosition];
+ const song=SONGS[currentSong];
+ audio.src=song.src;
+ audio.load();
+ nowPlaying.textContent="♫ Now playing: "+song.title+" — "+song.artist;
+ statusEl.textContent="Your pookie playlist is playing… ♡";
+ try{
+  await audio.play();
+  hasStarted=true;
+  startBtn.disabled=false;
+ }catch(err){
+  statusEl.textContent="Couldn't play this audio link. Check that the MP3 URL is public and try again.";
+  nowPlaying.textContent="Audio file: "+song.src;
+  startBtn.disabled=true;
+ }
+}
+document.getElementById("playBtn").addEventListener("click",()=>{
+ if(selected===null){statusEl.textContent="Choose one of the three songs first, pookie ♡";return;}
+ queue=buildQueue(selected);queuePosition=0;hasStarted=false;startBtn.disabled=true;
+ playQueueItem();
+});
+audio.addEventListener("ended",()=>{
+ queuePosition++;
+ playQueueItem();
+});
+audio.addEventListener("error",()=>{
+ if(currentSong!==null){
+  statusEl.textContent="This song file couldn't load. Check the audio file path / public link.";
+  startBtn.disabled=true;
+ }
+});
+startBtn.addEventListener("click",()=>{
+ if(!hasStarted)return;
+ document.getElementById("mainScreen").style.display="none";
+ document.getElementById("nextScreen").classList.add("show");
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("backBtn").addEventListener("click",()=>{
+ document.getElementById("nextScreen").classList.remove("show");
+ document.getElementById("mainScreen").style.display="";
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("yesBtn").addEventListener("click",()=>{
+ document.querySelector("#nextScreen h2").textContent="Yayyy! I knew you'd say YES, pookie! 💗";
+ document.querySelector("#nextScreen p").textContent="Your surprise is ready! 🎀";
+ document.getElementById("yesBtn").textContent="YESSS! 💗";
+ document.getElementById("noBtn").style.display="none";
+});
+document.getElementById("noBtn").addEventListener("click",()=>{
+ document.getElementById("nextScreen").classList.remove("show");
+ document.getElementById("noScreen").classList.add("show");
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("goBackBtn").addEventListener("click",()=>{
+ document.getElementById("noScreen").classList.remove("show");
+ document.getElementById("nextScreen").classList.add("show");
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>
